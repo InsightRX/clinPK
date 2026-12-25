@@ -67,9 +67,10 @@ calc_kgfr <- function(
 
   daily_cr_production <- scr1 * egfr * 1.44
   max_cr_production <- daily_cr_production / vd
-  avg_cr <- mean(scr1, scr2)
+  avg_cr <- mean(c(scr1, scr2))
   multiplier <- 1 + 24 * (scr1 - scr2) / (time_delay * max_cr_production)
-  kgfr <- (daily_cr_production / avg_cr) * multiplier
+  # `daily_cr_production` is per day; use `scr1 * egfr` to get kGFR in mL/min
+  kgfr <- (scr1 * egfr / avg_cr) * multiplier
 
   if (kgfr < 0) kgfr <- 0
   return(kgfr)

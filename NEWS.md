@@ -25,6 +25,7 @@
 - **Breaking change:** `calc_egfr_cystatin(method = "grubb")` now reports eGFR in mL/min/1.73m2, as in the original publication (Grubb et al., Clinical Chemistry, 2005). Previously, it was labelled as absolute eGFR (mL/min) and could be converted to other absolute units, which was incorrect. The calculated values are unchanged, but the Grubb method now only supports `unit_out = "ml/min/1.73m2"`.
 - Added references for the Grubb, Larsson, and Hoek methods to the `calc_egfr_cystatin()` documentation, along with a note that these equations were developed with cystatin C assays calibrated before international standardization.
 - `calc_egfr_cystatin()` now warns when the Grubb or CKD-EPI methods are used for patients < 18 years of age, since these equations were developed in adults. For the Grubb method, `age` is optional and only used for this warning.
+- **Breaking change:** `calc_kgfr()` now follows the original publication (Pianta et al., PLoS ONE, 2015) and returns kGFR in mL/min. Previously, values were 1.44 times too high (L/day), and only the first creatinine measurement was used where the equation has the mean of both.
 
 # clinPK 0.13.0
 
